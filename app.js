@@ -2067,6 +2067,36 @@ function bindEvents() {
 
   elements.form.addEventListener('input', handleFormInteraction);
   elements.form.addEventListener('change', handleFormInteraction);
+  setupResponsiveSignatureActions();
+}
+
+function setupResponsiveSignatureActions() {
+  const actionsGroup = document.getElementById('signatureActionsGroup');
+  const openGroup = document.getElementById('signatureOpenGroup');
+  const sidePanel = document.getElementById('signatureSidePanel');
+  const info = document.getElementById('signatureInfo');
+  if (!actionsGroup || !openGroup || !sidePanel || !info) {
+    return;
+  }
+  const mobileQuery = window.matchMedia('(max-width: 767.98px)');
+  const apply = () => {
+    if (mobileQuery.matches) {
+      if (actionsGroup.previousElementSibling !== openGroup) {
+        openGroup.after(actionsGroup);
+      }
+      return;
+    }
+    if (actionsGroup.parentElement !== sidePanel) {
+      sidePanel.insertBefore(actionsGroup, info);
+    }
+  };
+  const onChange = () => apply();
+  if (typeof mobileQuery.addEventListener === 'function') {
+    mobileQuery.addEventListener('change', onChange);
+  } else if (typeof mobileQuery.addListener === 'function') {
+    mobileQuery.addListener(onChange);
+  }
+  apply();
 }
 
 function setupFooterOffsetSync() {

@@ -1598,6 +1598,11 @@ body.sign-mode .row {
     display: none !important;
   }
 
+  /* Firma: su mobile i pulsanti azione vengono spostati sotto "Apri area firma estesa" */
+  #signatureActionsGroup {
+    margin-top: 1rem;
+  }
+
   .app-header {
     top: 0;
   }
