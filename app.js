@@ -804,6 +804,7 @@ const elements = {
   completionPercent: document.getElementById('completionPercent'),
   wizardProgressBar: document.getElementById('wizardProgressBar'),
   stepperNav: document.getElementById('stepperNav'),
+  headerStepperNav: document.getElementById('headerStepperNav'),
   wizardSteps: Array.from(document.querySelectorAll('.wizard-step')),
   annexASummary: document.getElementById('annexASummary'),
   antimafiaSummary: document.getElementById('antimafiaSummary'),
@@ -3124,7 +3125,7 @@ async function buildImportedDraftFromSavedTemplate(row) {
 
 function renderStepper() {
   const activeSteps = getActiveStepIndices();
-  elements.stepperNav.innerHTML = activeSteps.map((actualStepIndex, visualIndex) => {
+  const stepperHtml = activeSteps.map((actualStepIndex, visualIndex) => {
     const step = getStepDefinition(actualStepIndex);
     return `
     <button type="button" class="step-nav" data-target-step="${actualStepIndex}">
@@ -3137,9 +3138,15 @@ function renderStepper() {
   `;
   }).join('');
 
-  elements.stepperNav.querySelectorAll('[data-target-step]').forEach((button) => {
-    button.addEventListener('click', () => {
-      goToStep(Number(button.dataset.targetStep), { validateCurrent: false });
+  [elements.stepperNav, elements.headerStepperNav].forEach((nav) => {
+    if (!nav) {
+      return;
+    }
+    nav.innerHTML = stepperHtml;
+    nav.querySelectorAll('[data-target-step]').forEach((button) => {
+      button.addEventListener('click', () => {
+        goToStep(Number(button.dataset.targetStep), { validateCurrent: false });
+      });
     });
   });
 }
@@ -5992,7 +5999,7 @@ function updateStepVisibility() {
 }
 
 function updateStepperStatus() {
-  const buttons = elements.stepperNav.querySelectorAll('[data-target-step]');
+  const buttons = document.querySelectorAll('#stepperNav [data-target-step], #headerStepperNav [data-target-step]');
   buttons.forEach((button) => {
     const targetStep = Number(button.dataset.targetStep);
     const ok = validateStep(targetStep, { silent: true })

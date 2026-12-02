@@ -665,6 +665,10 @@ body.app-shell:has(.auth-gate:not(.d-none)) .auth-gate {
   transform: rotate(180deg);
 }
 
+.header-steps {
+  display: none;
+}
+
 @media (min-width: 1200px) {
   .stepper-collapse {
     display: block !important;
@@ -1602,6 +1606,92 @@ body.sign-mode .row {
 
   .app-header {
     top: 0;
+  }
+
+  /* Menu step attaccato alla barra superiore: solo pallini 1..N in orizzontale */
+  .header-steps {
+    display: block;
+    margin: 0.7rem -1rem -0.8rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+  }
+
+  .header-steps__track {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.3rem;
+    padding: 0.55rem 1rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .header-steps__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .header-steps__track .step-nav {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 2.1rem;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    padding: 0;
+    gap: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    box-shadow: none;
+  }
+
+  .header-steps__track .step-nav:hover,
+  .header-steps__track .step-nav:focus-visible {
+    transform: none;
+    box-shadow: none;
+    background: rgba(255, 255, 255, 0.3);
+  }
+
+  .header-steps__track .step-nav > span:not(.step-nav__index) {
+    display: none;
+  }
+
+  .header-steps__track .step-nav__index {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    color: #fff;
+    font-size: 0.8rem;
+  }
+
+  .header-steps__track .step-nav.is-current {
+    background: #fff;
+    border-color: #fff;
+    box-shadow: none;
+  }
+
+  .header-steps__track .step-nav.is-current .step-nav__index {
+    background: transparent;
+    color: #0d6efd;
+  }
+
+  .header-steps__track .step-nav.is-complete {
+    background: #198754;
+    border-color: #198754;
+  }
+
+  .header-steps__track .step-nav.is-complete .step-nav__index {
+    background: transparent;
+    color: #fff;
+  }
+
+  /* Su mobile il menu step vive nella barra superiore */
+  .sidebar-journey__top,
+  #stepperCollapse {
+    display: none !important;
   }
 
   .app-header > .d-flex {
