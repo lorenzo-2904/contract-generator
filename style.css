@@ -1541,7 +1541,7 @@ body.sign-mode .row {
   }
 
   .wizard-sidebar .card-body {
-    padding: 1rem !important;
+    padding: 1rem 0 !important;
   }
 
   .app-footer .container-fluid {
@@ -1579,7 +1579,12 @@ body.sign-mode .row {
   .hero-card,
   .wizard-shell,
   .step-card__header,
-  .step-card__body,
+  .step-card__body {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  /* Il footer del wizard mantiene un piccolo margine per i pulsanti */
   .wizard-footer {
     padding-left: 1rem;
     padding-right: 1rem;
