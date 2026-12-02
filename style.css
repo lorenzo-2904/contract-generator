@@ -1576,12 +1576,21 @@ body.sign-mode .row {
     overflow-y: auto;
   }
 
-  .hero-card,
+  /* Contenuto interno delle card a filo schermo (campi e riquadri) */
   .wizard-shell,
-  .step-card__header,
   .step-card__body {
     padding-left: 0;
     padding-right: 0;
+  }
+
+  /* Piccolo padding interno ai soli testi delle card */
+  .hero-card,
+  .step-card__header,
+  .step-card__body > .section-heading,
+  .wizard-sidebar .wizard-progress,
+  .wizard-sidebar .sidebar-journey__top {
+    padding-left: 1rem;
+    padding-right: 1rem;
   }
 
   /* Il footer del wizard mantiene un piccolo margine per i pulsanti */
