@@ -1553,18 +1553,6 @@ body.sign-mode .row {
     padding-right: 0 !important;
   }
 
-  .auth-gate {
-    padding: 0;
-  }
-
-  .auth-gate__card {
-    width: 100%;
-    max-width: none;
-    border-radius: 0;
-    border-left: 0;
-    border-right: 0;
-  }
-
   .app-footer {
     z-index: 1023;
     padding: 0.5rem 0;
@@ -1667,17 +1655,6 @@ body.sign-mode .row {
     font-size: 0.8rem;
   }
 
-  .header-steps__track .step-nav.is-current {
-    background: #fff;
-    border-color: #fff;
-    box-shadow: none;
-  }
-
-  .header-steps__track .step-nav.is-current .step-nav__index {
-    background: transparent;
-    color: #0d6efd;
-  }
-
   .header-steps__track .step-nav.is-complete {
     background: #198754;
     border-color: #198754;
@@ -1686,6 +1663,22 @@ body.sign-mode .row {
   .header-steps__track .step-nav.is-complete .step-nav__index {
     background: transparent;
     color: #fff;
+  }
+
+  /* Step corrente: contorno bianco marcato, visibile anche quando i pallini sono verdi */
+  .header-steps__track .step-nav.is-current {
+    background: #0d6efd;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.65);
+  }
+
+  .header-steps__track .step-nav.is-current .step-nav__index {
+    background: transparent;
+    color: #fff;
+  }
+
+  .header-steps__track .step-nav.is-current.is-complete {
+    background: #198754;
   }
 
   /* Su mobile il sidebar (step corrente + completamento) è nascosto:
