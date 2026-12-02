@@ -1688,9 +1688,9 @@ body.sign-mode .row {
     color: #fff;
   }
 
-  /* Su mobile il menu step vive nella barra superiore */
-  .sidebar-journey__top,
-  #stepperCollapse {
+  /* Su mobile il sidebar (step corrente + completamento) è nascosto:
+     il menu step vive nella barra superiore */
+  #appShellContent .wizard-aside {
     display: none !important;
   }
 
