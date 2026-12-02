@@ -1225,10 +1225,6 @@ body.app-shell:has(.auth-gate:not(.d-none)) .auth-gate {
   min-width: 0;
 }
 
-.wizard-footer__mobile-btn {
-  display: none;
-}
-
 .sidebar-stack {
   display: grid;
   gap: 1rem;
@@ -1600,12 +1596,6 @@ body.sign-mode .row {
   .wizard-footer #btnPrev,
   .wizard-footer #btnNext {
     display: none !important;
-  }
-
-  .wizard-footer .wizard-footer__mobile-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
   }
 
   .app-header {

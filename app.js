@@ -799,8 +799,6 @@ const elements = {
   btnResetTemplate: document.getElementById('btnResetTemplate'),
   btnPrev: document.getElementById('btnPrev'),
   btnNext: document.getElementById('btnNext'),
-  btnMobileReset: document.getElementById('btnMobileReset'),
-  btnMobileSalva: document.getElementById('btnMobileSalva'),
   wizardTitle: document.getElementById('wizardTitle'),
   wizardDescription: document.getElementById('wizardDescription'),
   completionPercent: document.getElementById('completionPercent'),
@@ -2018,8 +2016,6 @@ function bindEvents() {
       goToStep(nextStep, { validateCurrent: true });
     }
   });
-  elements.btnMobileReset?.addEventListener('click', handleNewForm);
-  elements.btnMobileSalva?.addEventListener('click', openContractSaveModal);
   CONTRACT_ATTACHMENT_SLOTS.forEach((slot) => {
     elements[slot.inputId]?.addEventListener('change', () => handleAttachmentUploadChange(slot.key));
   });
