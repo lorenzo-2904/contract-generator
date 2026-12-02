@@ -1,5 +1,5 @@
 const STORAGE_KEY = 'contract-generator-data-v2';
-const APP_VERSION = '1.80';
+const APP_VERSION = '1.81';
 const SERVERLESS_DIRECT_UPLOAD_LIMIT_BYTES = 4 * 1024 * 1024;
 const BLOB_CLIENT_MODULE_URL = 'https://esm.sh/@vercel/blob/client';
 const NEON_AUTH_MODULE_URL = 'https://esm.sh/@neondatabase/auth@0.6.0-beta?bundle';
@@ -799,6 +799,8 @@ const elements = {
   btnResetTemplate: document.getElementById('btnResetTemplate'),
   btnPrev: document.getElementById('btnPrev'),
   btnNext: document.getElementById('btnNext'),
+  btnMobileReset: document.getElementById('btnMobileReset'),
+  btnMobileSalva: document.getElementById('btnMobileSalva'),
   wizardTitle: document.getElementById('wizardTitle'),
   wizardDescription: document.getElementById('wizardDescription'),
   completionPercent: document.getElementById('completionPercent'),
@@ -2016,6 +2018,8 @@ function bindEvents() {
       goToStep(nextStep, { validateCurrent: true });
     }
   });
+  elements.btnMobileReset?.addEventListener('click', handleNewForm);
+  elements.btnMobileSalva?.addEventListener('click', openContractSaveModal);
   CONTRACT_ATTACHMENT_SLOTS.forEach((slot) => {
     elements[slot.inputId]?.addEventListener('change', () => handleAttachmentUploadChange(slot.key));
   });
