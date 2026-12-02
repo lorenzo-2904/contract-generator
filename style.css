@@ -1507,6 +1507,60 @@ body.sign-mode .row {
     --app-footer-offset: 3.25rem;
   }
 
+  /* Layout edge-to-edge: nessun gutter laterale su mobile */
+  #appShellContent {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  #appShellContent > .row {
+    --bs-gutter-x: 0;
+    --bs-gutter-y: 1rem;
+  }
+
+  .app-header {
+    top: 0;
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+  }
+
+  .hero-card,
+  .hero-card--compact {
+    border-radius: 0;
+  }
+
+  .preview-card,
+  .step-card {
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+    box-shadow: none !important;
+  }
+
+  .wizard-sidebar .card-body {
+    padding: 1rem !important;
+  }
+
+  .app-footer .container-fluid {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .auth-gate {
+    padding: 0;
+  }
+
+  .auth-gate__card {
+    width: 100%;
+    max-width: none;
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+  }
+
   .app-footer {
     z-index: 1023;
     padding: 0.5rem 0;
@@ -1537,14 +1591,17 @@ body.sign-mode .row {
 
   .wizard-footer {
     position: fixed;
-    left: 1rem;
-    right: 1rem;
+    left: 0;
+    right: 0;
     bottom: calc(var(--app-footer-offset) + env(safe-area-inset-bottom, 0px));
     z-index: 1024;
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
   }
 
   .app-header {
-    top: 0.5rem;
+    top: 0;
   }
 
   .app-header > .d-flex {
@@ -1603,7 +1660,7 @@ body.sign-mode .row {
   }
 
   .wizard-footer {
-    max-width: calc(100vw - 2rem);
+    max-width: none;
   }
 
   .wizard-footer .btn {
