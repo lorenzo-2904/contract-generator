@@ -1632,10 +1632,9 @@ body.sign-mode .row {
 
   .header-steps__track .step-nav {
     flex: 1 1 0;
-    min-width: 0;
+    min-width: 1.5rem;
     max-width: 2.1rem;
-    height: auto;
-    aspect-ratio: 1 / 1;
+    height: 2rem;
     padding: 0;
     gap: 0;
     display: inline-flex;
