@@ -805,6 +805,8 @@ const elements = {
   wizardProgressBar: document.getElementById('wizardProgressBar'),
   stepperNav: document.getElementById('stepperNav'),
   headerStepperNav: document.getElementById('headerStepperNav'),
+  headerSteps: document.getElementById('headerSteps'),
+  headerStepsToggle: document.getElementById('headerStepsToggle'),
   wizardSteps: Array.from(document.querySelectorAll('.wizard-step')),
   annexASummary: document.getElementById('annexASummary'),
   antimafiaSummary: document.getElementById('antimafiaSummary'),
@@ -1822,6 +1824,10 @@ async function handleAdminDeleteUser(userId) {
 }
 
 function bindEvents() {
+  elements.headerStepsToggle?.addEventListener('click', () => {
+    const isOpen = elements.headerSteps.classList.toggle('is-open');
+    elements.headerStepsToggle.setAttribute('aria-expanded', String(isOpen));
+  });
   elements.btnBootstrapAdmin?.addEventListener('click', () => {
     void handleBootstrapAdmin();
   });

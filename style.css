@@ -669,6 +669,10 @@ body.app-shell:has(.auth-gate:not(.d-none)) .auth-gate {
   display: none;
 }
 
+.header-steps__toggle {
+  display: none;
+}
+
 @media (min-width: 1200px) {
   .stepper-collapse {
     display: block !important;
@@ -1607,11 +1611,39 @@ body.sign-mode .row {
     top: 0;
   }
 
-  /* Menu step attaccato alla barra superiore: solo pallini 1..N in orizzontale */
+  /* Menu step attaccato alla barra superiore: solo pallini 1..N in orizzontale, a scomparsa */
   .header-steps {
-    display: block;
-    margin: 0.7rem -1rem -0.8rem;
+    display: none;
+    margin: 0.7rem -1rem 0;
     border-top: 1px solid rgba(255, 255, 255, 0.18);
+  }
+
+  .header-steps.is-open {
+    display: block;
+  }
+
+  .header-steps__toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(100% + 2rem);
+    margin: 0.6rem -1rem -0.8rem;
+    padding: 0.25rem 0 0.15rem;
+    border: 0;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.9);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .header-steps__toggle svg {
+    width: 1.15rem;
+    height: 1.15rem;
+    transition: transform 0.2s ease;
+  }
+
+  .header-steps__toggle[aria-expanded="true"] svg {
+    transform: rotate(180deg);
   }
 
   .header-steps__track {
