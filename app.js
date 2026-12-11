@@ -1,5 +1,5 @@
 const STORAGE_KEY = 'contract-generator-data-v2';
-const APP_VERSION = '1.81';
+const APP_VERSION = '1.83';
 const SERVERLESS_DIRECT_UPLOAD_LIMIT_BYTES = 4 * 1024 * 1024;
 const BLOB_CLIENT_MODULE_URL = 'https://esm.sh/@vercel/blob/client';
 const NEON_AUTH_MODULE_URL = 'https://esm.sh/@neondatabase/auth@0.6.0-beta?bundle';
@@ -1825,8 +1825,8 @@ async function handleAdminDeleteUser(userId) {
 
 function bindEvents() {
   elements.headerStepsToggle?.addEventListener('click', () => {
-    const isOpen = elements.headerSteps.classList.toggle('is-open');
-    elements.headerStepsToggle.setAttribute('aria-expanded', String(isOpen));
+    const collapsed = elements.headerSteps.classList.toggle('is-collapsed');
+    elements.headerStepsToggle.setAttribute('aria-expanded', String(!collapsed));
   });
   elements.btnBootstrapAdmin?.addEventListener('click', () => {
     void handleBootstrapAdmin();

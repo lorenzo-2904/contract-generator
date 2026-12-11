@@ -1609,17 +1609,22 @@ body.sign-mode .row {
 
   .app-header {
     top: 0;
+    /* iOS Safari: backdrop-filter su contenitore sticky può non dipingere i figli.
+       L'header ha già uno sfondo a gradiente opaco, quindi qui è superfluo. */
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
 
-  /* Menu step attaccato alla barra superiore: solo pallini 1..N in orizzontale, a scomparsa */
+  /* Menu step attaccato alla barra superiore: solo pallini 1..N in orizzontale.
+     Visibile di default (nessuna classe richiesta); si nasconde solo se chiuso dall'utente. */
   .header-steps {
-    display: none;
+    display: block;
     margin: 0.7rem -1rem 0;
     border-top: 1px solid rgba(255, 255, 255, 0.18);
   }
 
-  .header-steps.is-open {
-    display: block;
+  .header-steps.is-collapsed {
+    display: none;
   }
 
   .header-steps__toggle {
@@ -1648,34 +1653,33 @@ body.sign-mode .row {
 
   .header-steps__track {
     display: flex;
+    flex-wrap: nowrap;
     align-items: center;
-    justify-content: space-between;
-    gap: 0.3rem;
+    justify-content: center;
+    gap: 0.35rem;
     padding: 0.55rem 1rem;
-    overflow-x: auto;
-    overflow-y: hidden;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .header-steps__track::-webkit-scrollbar {
-    display: none;
   }
 
   .header-steps__track .step-nav {
-    flex: 1 1 0;
-    min-width: 1.5rem;
-    max-width: 2.1rem;
+    flex: 0 1 auto;
+    width: 2rem;
+    min-width: 1.6rem;
+    max-width: 2rem;
     height: 2rem;
+    min-height: 2rem;
     padding: 0;
+    margin: 0;
     gap: 0;
-    display: inline-flex;
+    display: flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid rgba(255, 255, 255, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.4);
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.2);
     box-shadow: none;
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
   }
 
   .header-steps__track .step-nav:hover,
@@ -1690,11 +1694,13 @@ body.sign-mode .row {
   }
 
   .header-steps__track .step-nav__index {
-    width: 100%;
-    height: 100%;
+    width: auto;
+    height: auto;
+    padding: 0;
     background: transparent;
     color: #fff;
     font-size: 0.8rem;
+    line-height: 1;
   }
 
   .header-steps__track .step-nav.is-complete {
